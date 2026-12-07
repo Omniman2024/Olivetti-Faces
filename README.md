@@ -24,7 +24,7 @@ $$L = \sum_{k=1}^{K} \sum_{\mathbf{x}_i \in S_k} \Vert{}\mathbf{x}_i - \boldsymb
 * **Evaluation:** Uses `n_init=20` random restarts to mitigate local minima and grades unsupervised cluster assignments against true person IDs (`0–39`) using **Purity**, **Adjusted Rand Index (ARI)**, **Homogeneity**, **Completeness**, and **V-Measure**.
 
 ### 3. SVD + t-SNE Embedding
-Pre-reduces the centered face matrix from $4096$ pixels down to $\ell = 50$ SVD coordinates ($`X_{\text{SVD}} = U_{50} S_{50}`$), then maps points into 2D by minimizing the Kullback–Leibler (KL) divergence between high-dimensional Gaussian neighbor probabilities $p_{ij}$ and low-dimensional Student-$t$ (Cauchy) probabilities $q_{ij}$:
+Pre-reduces the centered face matrix from $4096$ pixels down to $\ell = 50$ SVD coordinates ($`X_{\text{SVD}} = U_{50} S_{50}`$), then maps points into 2D by minimizing the Kullback–Leibler (KL) divergence between high-dimensional Gaussian neighbor probabilities $p_{ij}$ and low-dimensional Student-t (Cauchy) probabilities $q_{ij}$:
 
 $$L_{\text{KL}} = \sum_{i} \sum_{j} p_{ij} \log \frac{p_{ij}}{q_{ij}}$$
 
@@ -129,7 +129,7 @@ olivetti-faces/
 *Fig-2: Left: Steep drop in singular values showing that most facial energy concentrates in the leading modes. Right: 66 modes capture 90% of squared variance, whereas linear* $`m_\ell`$ *requires 266 modes due to the long tail of fine pixel details.*
 
 ![Mean Face and Top 5 Eigenfaces](results/plots/fig3_eigenfaces.png)
-*Fig-3: Mean face alongside the first five columns of $V$ reshaped to $64 \times 64$:* $`v_1`$ *captures overall illumination/skin-tone contrast,* $`v_2`$ *captures left-to-right shadow direction, and* $`v_3`$–$`v_5`$ *encode glasses, facial hair, and smiling expressions.*
+*Fig-3: Mean face alongside the first five columns of $V$ reshaped to 64x64:* $`v_1`$ *captures overall illumination/skin-tone contrast,* $`v_2`$ *captures left-to-right shadow direction, and* $`v_3`$–$`v_5`$ *encode glasses, facial hair, and smiling expressions.*
 
 ![Low-Rank SVD Reconstructions](results/plots/fig4_svd_reconstructions.png)
 *Fig-4: Original faces compared against rank-5, rank-20, rank-50, and rank-100 SVD approximations, illustrating how 50 modes (~1.2% of original pixel count) already restore distinct personal features.*
@@ -164,7 +164,7 @@ olivetti-faces/
 | **Mixed (Failure)** | `C9` | `P0`, `P3`, `P4`, `P9` | Overexposed/bright frontal lighting overrides subtle facial geometry |
 
 ![K-means Cluster Centroids](results/plots/fig5_kmeans_centroids.png)
-*Fig-5: All 40 learned K-means centroids reshaped to $64 \times 64$: sharp centroids (`C4`, `C6`, `C7`, `C8`, `C11`) correspond to pure single-person clusters, while blurry centroids (`C0`, `C9`, `C28`) are averages across multiple mixed individuals.*
+*Fig-5: All 40 learned K-means centroids reshaped to 64x64: sharp centroids (`C4`, `C6`, `C7`, `C8`, `C11`) correspond to pure single-person clusters, while blurry centroids (`C0`, `C9`, `C28`) are averages across multiple mixed individuals.*
 
 ![K-means Clean vs Mixed Inspection](results/plots/fig6_kmeans_clusters.png)
 *Fig-6: Each row displays up to 6 members assigned to one K-means cluster, labeled with their true person ID (`P#`): the top 3 rows (`C4`, `C7`, `C8`) isolate single individuals cleanly, whereas the bottom 3 rows (`C0`, `C28`, `C9`) group different people sharing similar brightness and pose.*
@@ -179,7 +179,7 @@ olivetti-faces/
 *Fig-7: 2D t-SNE embedding colored and labeled by true Person ID (`0`–`39`): outer islands (`1`, `10`, `13`, `21`, `26`, `31`, `32`, `33`, `38`) isolate individuals far more cleanly than K-means, while split labels (`28`, `35`, `36`) reveal individuals divided into two sub-clusters due to glasses or head-turn changes.*
 
 ![2D t-SNE Face Archipelago](results/plots/fig8_tsne_archipelago.png)
-*Fig-8: 2D t-SNE archipelago displaying 56 non-overlapping $64 \times 64$ face thumbnails over the full 400-point gray layout, revealing global organization by contrast and facial hair on the right, glasses along the bottom, and bright frontal faces near the center.*
+*Fig-8: 2D t-SNE archipelago displaying 56 non-overlapping 64x64 face thumbnails over the full 400-point gray layout, revealing global organization by contrast and facial hair on the right, glasses along the bottom, and bright frontal faces near the center.*
 
 ---
 
