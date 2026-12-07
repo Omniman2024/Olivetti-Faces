@@ -1,2 +1,3 @@
 data/raw/*.npz
 src/__pycache__
+results/*.csv
